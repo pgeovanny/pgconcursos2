@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>PG Concursos × Dominando o Edital — Você está mais próximo da sua aprovação.</title>
+  <meta name="description" content="PG Concursos × Dominando o Edital. Materiais (PDF) e Mentorias com foco em aprovação. Catálogo dinâmico, amostras e página de produto com votação.">
+
+  <!-- SEO básico -->
+  <link rel="canonical" href="https://seu-dominio-aqui.com/" />
+  <meta property="og:title" content="PG Concursos × Dominando o Edital" />
+  <meta property="og:description" content="Você está mais próximo da sua aprovação." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- PWA meta mínimos (opcional, não obrigatório) -->
+  <meta name="theme-color" content="#0e1f4b" />
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Acessibilidade: prefer-reduced-motion (honrado no CSS) -->
+</head>
+<body class="pg-root">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- HEADER FIXO -->
+  <header class="pg-header" role="banner" aria-label="Cabeçalho do site">
+    <div class="pg-header__wrap">
+      <div class="pg-brand" aria-label="Marca">
+        <span class="pg-brand__main">PG Concursos</span>
+        <span class="pg-brand__sep">×</span>
+        <span class="pg-brand__sub">Dominando o Edital</span>
+      </div>
+      <!-- Navegação mínima apenas para acessibilidade; sem links extras -->
+      <nav class="pg-nav" aria-label="Navegação principal">
+        <ul class="pg-nav__list" role="list">
+          <li class="pg-nav__item">
+            <a class="pg-nav__link" href="./index.html" aria-current="page">Início</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main id="conteudo" class="pg-main" role="main">
+    <!-- HERO -->
+    <section class="pg-hero" aria-labelledby="hero-title">
+      <div class="pg-hero__inner">
+        <h1 id="hero-title" class="pg-hero__title">
+          Você está mais próximo da sua aprovação.
+        </h1>
+        <p class="pg-hero__subtitle pulse-soft" aria-live="polite">
+          Materiais enxutos e mentorias que aceleram seus resultados.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="pg-filters" aria-labelledby="filtros-title">
+      <h2 id="filtros-title" class="visually-hidden">Filtros</h2>
+
+      <div class="pg-filter-chips" role="group" aria-label="Filtrar por tipo de item">
+        <!--
+          IMPORTANTE:
+          - Não mudar nomes de classes.
+          - Os chips abaixo são lidos por products.js para alternar filtros.
+          - A ENERGIA CIRCULANDO EM VOLTA de cada chip é feita por CSS (anel cônico girando lentamente).
+          - Comportamento:
+            • Clique em 'Materiais (PDF)' => mostra itens com data-type="produto"
+            • Clique em 'Mentorias'       => mostra itens com data-type="mentoria"
+            • Clique novamente no chip ativo => limpa o filtro (mostra tudo).
+        -->
+        <button type="button"
+                class="chip chip--filter"
+                id="chip-produtos"
+                data-filter="produto"
+                aria-pressed="false"
+                aria-label="Filtrar Materiais PDF">
+          <span class="chip__ring" aria-hidden="true"></span>
+          <span class="chip__label">Materiais (PDF)</span>
+        </button>
+
+        <button type="button"
+                class="chip chip--filter"
+                id="chip-mentorias"
+                data-filter="mentoria"
+                aria-pressed="false"
+                aria-label="Filtrar Mentorias">
+          <span class="chip__ring" aria-hidden="true"></span>
+          <span class="chip__label">Mentorias</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LISTA DE CARDS (populados via JS) -->
+    <section class="pg-catalog" aria-labelledby="catalogo-title">
+      <h2 id="catalogo-title" class="visually-hidden">Catálogo</h2>
+
+      <!--
+        IMPORTANTE:
+        - O products.js popula .pg-cards com os cards (mix planilha + hardcoded).
+        - Cada card recebe data-type="produto" ou data-type="mentoria" para o filtro.
+        - O clique no card leva para produto.html?slug=... quando for produto/mentoria.
+      -->
+      <div class="pg-cards" id="cards"></div>
+
+      <!-- Estado de carregamento / vazio (controlado pelo JS) -->
+      <div class="pg-state" id="state-loading" role="status" aria-live="polite">
+        Carregando catálogo…
+      </div>
+      <div class="pg-state pg-state--hidden" id="state-empty" role="status" aria-live="polite">
+        Nada por aqui ainda.
+      </div>
+      <div class="pg-state pg-state--hidden" id="state-error" role="status" aria-live="assertive">
+        Ocorreu um erro ao carregar os produtos. Tente novamente.
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ DISCRETO (apenas 2 pontos clicáveis) -->
+  <footer class="pg-footer" role="contentinfo" aria-label="Rodapé">
+    <div class="pg-footer__dots" aria-label="Redes sociais">
+      <!-- Muito discreto (premium): apenas pontos clicáveis, sem texto -->
+      <a class="pg-dot" href="https://instagram.com/pg.concursos" target="_blank" rel="noopener" aria-label="Ir para Instagram PG Concursos">
+        <span class="pg-dot__core" aria-hidden="true"></span>
+      </a>
+      <a class="pg-dot" href="https://instagram.com/dominandooedital" target="_blank" rel="noopener" aria-label="Ir para Instagram Dominando o Edital">
+        <span class="pg-dot__core" aria-hidden="true"></span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- NoScript -->
+  <noscript>Ative o JavaScript para visualizar o catálogo.</noscript>
+
+  <!-- Configurações globais (somente leitura pelo front). 
+       O endpoint real será usado dentro do products.js, mas deixamos aqui o hook caso precise.
+       Substitua a URL abaixo no products.js (comentado lá também).
+  -->
+  <script>
+    window.APP_CONFIG = {
+      // Exemplo: 'https://script.google.com/macros/s/SEU_DEPLOY_ID/exec'
+      APPS_SCRIPT_ENDPOINT: null
+    };
+  </script>
+
+  <!-- JS principal (responsável por: fetch do catálogo, render dos cards e filtro) -->
+  <script src="./products.js" defer></script>
+</body>
+</html>
